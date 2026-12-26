@@ -876,12 +876,14 @@ _DOC_SECTION_BEFORE_NOTES = frozenset(("References", "Examples"))
 _CANONICAL_TAIL_ORDER = {
     "Attributes": -2,
     "Methods": -1,
-    "Warnings": 0,
-    "See Also": 1,
-    "Notes": 2,
-    "References": 3,
-    "Examples": 4,
-    ".. index::": 5,
+    "Raises": 0,
+    "Warns": 1,
+    "Warnings": 2,
+    "See Also": 3,
+    "Notes": 4,
+    "References": 5,
+    "Examples": 6,
+    ".. index::": 7,
 }
 
 

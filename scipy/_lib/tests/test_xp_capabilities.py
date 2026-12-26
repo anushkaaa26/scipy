@@ -168,3 +168,28 @@ def test_docstring_tail_section_ordering():
     doc = f_out_of_order.__doc__
     assert doc.index("See Also") < doc.index("Notes") < doc.index("References") < doc.index("Examples")
     assert "Array API Standard Support" in doc
+
+
+def test_docstring_raises_warns_ordering():
+    def f_raises_after_notes():
+        """Summary.
+
+        Notes
+        -----
+        Existing note.
+
+        Raises
+        ------
+        ValueError
+            Bad input.
+
+        Warns
+        -----
+        UserWarning
+            Watch out.
+        """
+
+    table = {}
+    xp_capabilities(np_only=True, capabilities_table=table)(f_raises_after_notes)
+    doc = f_raises_after_notes.__doc__
+    assert doc.index("Raises") < doc.index("Warns") < doc.index("Notes")
